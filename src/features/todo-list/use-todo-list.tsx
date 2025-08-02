@@ -1,4 +1,4 @@
-import { useInfiniteQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { todoListApi } from '@/features/todo-list/api'
 import { useIntersection } from '@/shared/hooks'
 
@@ -26,4 +26,17 @@ export function useTodoList() {
 	)
 
 	return { error, todoItems, isLoading, cursor }
+}
+
+export function useTodoListNoPagination() {
+	const {
+		data: todoItems,
+		error,
+		isLoading
+	} = useQuery({
+		...todoListApi.getTodoListNoPaginationQueryOptions(),
+		select: data => data.reverse()
+	})
+
+	return { error, todoItems, isLoading }
 }

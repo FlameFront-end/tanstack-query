@@ -16,7 +16,7 @@ const fetchTodoList = (
 ): Promise<PaginatedResult<TodoDto>> => {
 	return apiRequest<PaginatedResult<TodoDto>>(
 		{
-			method: 'get',
+			method: 'GET',
 			url: '/tasks',
 			signal,
 			params: {
@@ -25,15 +25,16 @@ const fetchTodoList = (
 			}
 		},
 		{
-			customMessage: 'Не удалось загрузить список задач'
+			customErrorMessage: 'Не удалось загрузить список задач'
 		}
 	)
 }
 
 export const todoListApi = {
+	baseKey: 'tasks',
 	getTodoListInfiniteQueryOptions: () =>
 		infiniteQueryOptions({
-			queryKey: ['tasks', 'list'],
+			queryKey: [todoListApi.baseKey, 'list'],
 			queryFn: ({ pageParam = 1, signal }) =>
 				fetchTodoList({ page: pageParam }, { signal }),
 			initialPageParam: 1,
@@ -46,9 +47,61 @@ export const todoListApi = {
 		perPage = DEFAULT_PER_PAGE
 	}: PaginatedParams) => {
 		return queryOptions<PaginatedResult<TodoDto>, Error>({
-			queryKey: ['tasks', 'list', { page, perPage }],
+			queryKey: [todoListApi.baseKey, 'list', { page, perPage }],
 			queryFn: ({ signal }) =>
 				fetchTodoList({ page, perPage }, { signal })
 		})
+	},
+
+	getTodoListNoPaginationQueryOptions: () => {
+		return queryOptions({
+			queryKey: [todoListApi.baseKey, 'list'],
+			queryFn: ({ signal }) =>
+				apiRequest<TodoDto[]>(
+					{
+						url: '/tasks',
+						signal
+					},
+					{
+						customErrorMessage: 'Не удалось загрузить список задач'
+					}
+				)
+		})
+	},
+
+	createTodo: (dto: TodoDto) => {
+		return apiRequest<TodoDto>(
+			{
+				method: 'POST',
+				url: '/tasks',
+				data: dto
+			},
+			{
+				customErrorMessage: 'Не удалось создать задачу'
+			}
+		)
+	},
+	updateTodo: (id: string, dto: Partial<TodoDto>) => {
+		return apiRequest<TodoDto>(
+			{
+				method: 'PATCH',
+				url: `/tasks/${id}`,
+				data: dto
+			},
+			{
+				customErrorMessage: 'Не удалось обновить задачу'
+			}
+		)
+	},
+	deleteTodo: (id: string) => {
+		return apiRequest<void>(
+			{
+				method: 'PATCH',
+				url: `/tasks/${id}`
+			},
+			{
+				customErrorMessage: 'Не удалось удалить задачу'
+			}
+		)
 	}
 }

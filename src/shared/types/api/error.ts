@@ -42,7 +42,7 @@ export type ErrorHandlingConfig = {
 	showToast?: boolean
 	logToConsole?: boolean
 	redirectOnAuthError?: string
-	customMessage?: string
+	customErrorMessage?: string
 }
 
 export type NetworkError = {

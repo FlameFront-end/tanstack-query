@@ -80,7 +80,7 @@ function handleApiError(
 	config: ErrorHandlingConfig = {}
 ): never {
 	const merged = { ...defaultErrorConfig, ...config }
-	const customMsg = merged.customMessage
+	const customErrorMessage = merged.customErrorMessage
 
 	if (axios.isAxiosError(error)) {
 		if (error.code === 'ERR_CANCELED') throw error
@@ -89,11 +89,12 @@ function handleApiError(
 			if (merged.logToConsole)
 				console.error('Network Error:', error.message)
 
-			if (merged.showToast) toast.error(customMsg || 'Network error')
+			if (merged.showToast)
+				toast.error(customErrorMessage || 'Network error')
 
 			throw <NetworkError>{
 				isNetworkError: true,
-				message: customMsg || 'Network error',
+				message: customErrorMessage || 'Network error',
 				originalError: error
 			}
 		}
@@ -103,7 +104,7 @@ function handleApiError(
 		if (merged.logToConsole)
 			console.error(`API Error [${error.code}]:`, error.message)
 
-		if (merged.showToast) toast.error(customMsg || error.message)
+		if (merged.showToast) toast.error(customErrorMessage || error.message)
 
 		if (error.code === 'UNAUTHORIZED' && merged.redirectOnAuthError) {
 			window.location.href = merged.redirectOnAuthError
@@ -111,18 +112,18 @@ function handleApiError(
 
 		throw {
 			...error,
-			message: customMsg || error.message
+			message: customErrorMessage || error.message
 		}
 	}
 
 	if (merged.logToConsole) console.error('Unknown error:', error)
 
-	if (merged.showToast) toast.error(customMsg || 'Unknown error')
+	if (merged.showToast) toast.error(customErrorMessage || 'Unknown error')
 
 	throw <ApiError>{
 		status: 500,
 		code: 'UNKNOWN_ERROR',
-		message: customMsg || 'Unknown error occurred'
+		message: customErrorMessage || 'Unknown error occurred'
 	}
 }
 
