@@ -21,7 +21,7 @@ export const TodoListPage = () => {
 		<div className='p-5 mx-auto max-w-[1200px] mt-10'>
 			<h1 className='text-3xl font-bold underline mb-5'>Todo LIst</h1>
 
-			<form className='flex gap-2 mb-5' onClick={handleCreate}>
+			<form className='flex gap-2 mb-5' onSubmit={handleCreate}>
 				<input
 					type='text'
 					name='text'
