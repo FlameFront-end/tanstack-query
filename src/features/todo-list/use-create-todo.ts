@@ -34,5 +34,5 @@ export function useCreateTodo() {
 		e.currentTarget.reset()
 	}
 
-	return { handleCreate, isPending: createTodoMutation.isPending }
+	return { handleCreate, isCreatePending: createTodoMutation.isPending }
 }

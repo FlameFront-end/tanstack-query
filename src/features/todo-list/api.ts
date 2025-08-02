@@ -96,7 +96,7 @@ export const todoListApi = {
 	deleteTodo: (id: string) => {
 		return apiRequest<void>(
 			{
-				method: 'PATCH',
+				method: 'DELETE',
 				url: `/tasks/${id}`
 			},
 			{

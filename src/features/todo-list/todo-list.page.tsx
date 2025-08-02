@@ -1,9 +1,11 @@
 import { useTodoListNoPagination } from '@/features/todo-list/use-todo-list'
 import { useCreateTodo } from '@/features/todo-list/use-create-todo'
+import { useDeleteTodo } from '@/features/todo-list/use-delete-todo'
 
 export const TodoListPage = () => {
 	const { todoItems, isLoading, error } = useTodoListNoPagination()
-	const { handleCreate, isPending } = useCreateTodo()
+	const { handleCreate, isCreatePending } = useCreateTodo()
+	const { handleDelete, getIsDeletePending } = useDeleteTodo()
 
 	if (isLoading) {
 		return <div>Loading</div>
@@ -24,11 +26,11 @@ export const TodoListPage = () => {
 					className='rounded p-2 border border-teal-500'
 				/>
 				<button
-					disabled={isPending}
+					disabled={isCreatePending}
 					type='submit'
 					className='rounded p-2 border border-teal-500 disabled:opacity-50'
 				>
-					{!isPending ? 'Создать' : 'Создание...'}
+					{!isCreatePending ? 'Создать' : 'Создание...'}
 				</button>
 			</form>
 
@@ -39,6 +41,15 @@ export const TodoListPage = () => {
 						key={todo.id}
 					>
 						<div>{todo.text}</div>
+						<button
+							className='text-red-500 font-bold disabled:text-red-300'
+							disabled={getIsDeletePending(todo.id)}
+							onClick={() => {
+								handleDelete(todo.id)
+							}}
+						>
+							Удалить
+						</button>
 					</div>
 				))}
 			</div>

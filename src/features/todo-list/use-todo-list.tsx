@@ -35,7 +35,7 @@ export function useTodoListNoPagination() {
 		isLoading
 	} = useQuery({
 		...todoListApi.getTodoListNoPaginationQueryOptions(),
-		select: data => data.reverse()
+		select: data => [...data].reverse()
 	})
 
 	return { error, todoItems, isLoading }
