@@ -2,7 +2,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { todoListApi } from '@/features/todo-list/api'
 import { useIntersection } from '@/shared/hooks'
 
-export function useTodoList() {
+export function useGetTodos() {
 	const {
 		data: todoItems,
 		error,
@@ -28,7 +28,7 @@ export function useTodoList() {
 	return { error, todoItems, isLoading, cursor }
 }
 
-export function useTodoListNoPagination() {
+export function useGetTodosNoPagination() {
 	const {
 		data: todoItems,
 		error,

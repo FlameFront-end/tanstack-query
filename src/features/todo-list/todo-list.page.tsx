@@ -1,11 +1,13 @@
-import { useTodoListNoPagination } from '@/features/todo-list/use-todo-list'
-import { useCreateTodo } from '@/features/todo-list/use-create-todo'
-import { useDeleteTodo } from '@/features/todo-list/use-delete-todo'
+import { useCreateTodo } from '@/features/todo-list/hooks/use-create-todo'
+import { useDeleteTodo } from '@/features/todo-list/hooks/use-delete-todo'
+import { useGetTodosNoPagination } from '@/features/todo-list/hooks/use-get-todos'
+import { useToggleTodo } from '@/features/todo-list/hooks/use-toggle-todo'
 
 export const TodoListPage = () => {
-	const { todoItems, isLoading, error } = useTodoListNoPagination()
+	const { todoItems, isLoading, error } = useGetTodosNoPagination()
 	const { handleCreate, isCreatePending } = useCreateTodo()
 	const { handleDelete, getIsDeletePending } = useDeleteTodo()
+	const { toggleDone } = useToggleTodo()
 
 	if (isLoading) {
 		return <div>Loading</div>
@@ -40,6 +42,11 @@ export const TodoListPage = () => {
 						className='border border-slate-300 rounded p-3 flex justify-between'
 						key={todo.id}
 					>
+						<input
+							type='checkbox'
+							checked={todo.done}
+							onChange={() => toggleDone(todo.id, todo.done)}
+						/>
 						<div>{todo.text}</div>
 						<button
 							className='text-red-500 font-bold disabled:text-red-300'

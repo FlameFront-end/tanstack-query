@@ -69,24 +69,24 @@ export const todoListApi = {
 		})
 	},
 
-	createTodo: (dto: TodoDto) => {
+	createTodo: (data: TodoDto) => {
 		return apiRequest<TodoDto>(
 			{
 				method: 'POST',
 				url: '/tasks',
-				data: dto
+				data
 			},
 			{
 				customErrorMessage: 'Не удалось создать задачу'
 			}
 		)
 	},
-	updateTodo: (id: string, dto: Partial<TodoDto>) => {
+	updateTodo: (data: Partial<TodoDto> & { id: string }) => {
 		return apiRequest<TodoDto>(
 			{
 				method: 'PATCH',
-				url: `/tasks/${id}`,
-				data: dto
+				url: `/tasks/${data.id}`,
+				data
 			},
 			{
 				customErrorMessage: 'Не удалось обновить задачу'

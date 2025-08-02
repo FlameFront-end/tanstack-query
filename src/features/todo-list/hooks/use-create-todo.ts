@@ -9,9 +9,9 @@ export function useCreateTodo() {
 	const createTodoMutation = useMutation({
 		mutationFn: todoListApi.createTodo,
 		async onSettled() {
-			await queryClient.invalidateQueries(
-				todoListApi.getTodoListNoPaginationQueryOptions()
-			)
+			void queryClient.invalidateQueries({
+				queryKey: [todoListApi.baseKey]
+			})
 		}
 	})
 

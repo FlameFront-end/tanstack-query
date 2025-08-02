@@ -7,22 +7,16 @@ export function useDeleteTodo() {
 	const deleteTodoMutation = useMutation({
 		mutationFn: todoListApi.deleteTodo,
 		onSettled() {
-			void queryClient.invalidateQueries(
-				todoListApi.getTodoListNoPaginationQueryOptions()
-			)
+			void queryClient.invalidateQueries({
+				queryKey: [todoListApi.baseKey]
+			})
 		},
 		// ручное кэширование
 		async onSuccess(_, deletedId) {
-			const todos = queryClient.getQueryData(
-				todoListApi.getTodoListNoPaginationQueryOptions().queryKey
+			queryClient.setQueryData(
+				todoListApi.getTodoListNoPaginationQueryOptions().queryKey,
+				todos => todos?.filter(item => item.id !== deletedId)
 			)
-
-			if (todos) {
-				queryClient.setQueryData(
-					todoListApi.getTodoListNoPaginationQueryOptions().queryKey,
-					todos.filter(item => item.id !== deletedId)
-				)
-			}
 		}
 	})
 
